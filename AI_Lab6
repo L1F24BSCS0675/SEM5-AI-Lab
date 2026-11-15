@@ -1,0 +1,44 @@
+graph={
+'A':{'B':1,'C':3},
+'B':{'D':4,'E':5},
+'C':{'F':3,'G':6},
+'D':{},
+'E':{},
+'F':{},
+'G':{}
+}
+
+
+heu={
+ 'A':8,
+  'B':6,
+'C':5,
+'D':4,
+'E':4,
+'F':3,
+'G':0
+
+}
+def hill(graph,start,goal):
+    cost=0
+    path=[]
+    curr=start #we will start from root node and here we dont store the prev nodes
+    while True:
+        path.append(curr)
+        if curr==goal:
+            return path,cost
+        nbr=graph.get(curr,{})
+        if not nbr:
+            return None,float('inf')
+        best=None #store the best node
+        for x,y in graph.get(curr,{}).items():# find the node who have low cost is the best solution 
+            if best==None or heu[x]<heu[best]:# we have a best node if its cost is greator than next child than swap 
+                best=x # best sol become new child node
+                b_cost=y
+        if heu[best]>=heu[curr]:# from all childs we fint the best sol node in best now check is the child cost is less than its parent than ok otherwise return 
+            return None,float('inf')
+        cost=cost+b_cost
+        curr=best # now we find the best node and now follow this path thats why our best is now become curr
+    return None,float('inf')
+    
+print(hill(graph,'A','G'))
